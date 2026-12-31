@@ -176,12 +176,12 @@
         <div id="deedsList" class="quest-list"></div>
       </details>
     </section>
-    <div id="volumesContainer">Loading data.json...</div>
+    <div id="volumesContainer">Loading quest_data.json...</div>
   </main>
 
   <script>
     const STORAGE_KEY = "lotro_epic_tracker_v1";
-    const DATA_URL = "./data.json";
+    const DATA_URL = "./quest_data.json";
 
     let EPIC_DATA = [];
     let DEEDS = [];
@@ -390,8 +390,8 @@
         render();
       } catch (err) {
         volumesContainer.innerHTML = `<div class="error-box">
-          <strong>Failed to load data.json:</strong> ${esc(err.message)}<br />
-          Make sure <code>data.json</code> is in the same folder as <code>index.html</code> and served over HTTP/GitHub Pages (not <code>file://</code>).
+          <strong>Failed to load quest_data.json:</strong> ${esc(err.message)}<br />
+          Make sure <code>quest_data.json</code> is in the same folder as <code>index.html</code> and served over HTTP/GitHub Pages (not <code>file://</code>).
         </div>`;
       }
     }
