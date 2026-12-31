@@ -186,8 +186,8 @@
     let EPIC_DATA = [];
     let DEEDS = [];
     let state = loadState();
-    let openVolumes = new Set();
-    let hasInitializedOpenVolumes = false;
+    let openVolumes = new Set(["vol-1"]);
+    let isRebuildingVolumes = false;
 
     function defaultState() {
       return { active: "Main", characters: { Main: [] } };
@@ -231,26 +231,10 @@
       return true;
     }
 
-    function render() {
-      const names = Object.keys(state.characters);
-      if (!state.characters[state.active]) state.active = names[0];
-
-      // Capture currently open volumes before rebuilding DOM
-      const prevOpenVolumes = new Set(
-        Array.from(volumesContainer.querySelectorAll("details[data-vol-id]"))
-          .filter(el => el.open)
-          .map(el => el.dataset.volId)
-      );
-
-      charSelect.innerHTML = names
-        .map(n => `<option value="${esc(n)}" ${n === state.active ? "selected" : ""}>${esc(n)}</option>`)
-        .join("");
-
+    function updateSummaries() {
       const doneSet = new Set(state.characters[state.active] || []);
-      const query = searchInput.value.trim().toLowerCase();
       const branch = branchFilter.value;
 
-      // Deeds
       let deedsDone = 0;
       deedsList.innerHTML = DEEDS.map(d => {
         const ok = isDeedComplete(d.req || [], doneSet);
@@ -262,14 +246,34 @@
       }).join("");
       document.getElementById("deedsSummary").textContent = `${deedsDone} / ${DEEDS.length}`;
 
-      // Overall progress (scoped to selected branch filter)
       const visibleAllQuests = EPIC_DATA.flatMap(v => v.quests).filter(q => matchesBranch(q, branch));
       const totalDone = visibleAllQuests.filter(q => doneSet.has(q.id)).length;
       const pct = visibleAllQuests.length ? Math.round((totalDone / visibleAllQuests.length) * 100) : 0;
       document.getElementById("overallBar").style.width = `${pct}%`;
       document.getElementById("overallText").textContent = `${totalDone} / ${visibleAllQuests.length} (${pct}%)`;
 
-      // Volumes
+      for (const vol of EPIC_DATA) {
+        const countEl = volumesContainer.querySelector(`[data-vol-count="${vol.id}"]`);
+        if (!countEl) continue;
+        const branchQuests = vol.quests.filter(q => matchesBranch(q, branch));
+        const volDone = branchQuests.filter(q => doneSet.has(q.id)).length;
+        countEl.textContent = `${volDone} / ${branchQuests.length}`;
+      }
+    }
+
+    function render() {
+      const names = Object.keys(state.characters);
+      if (!state.characters[state.active]) state.active = names[0];
+
+      charSelect.innerHTML = names
+        .map(n => `<option value="${esc(n)}" ${n === state.active ? "selected" : ""}>${esc(n)}</option>`)
+        .join("");
+
+      const doneSet = new Set(state.characters[state.active] || []);
+      const query = searchInput.value.trim().toLowerCase();
+      const branch = branchFilter.value;
+
+      isRebuildingVolumes = true;
       volumesContainer.innerHTML = EPIC_DATA.map(vol => {
         const branchQuests = vol.quests.filter(q => matchesBranch(q, branch));
         const filtered = query
@@ -300,31 +304,23 @@
           `;
         }).join("");
 
-        const isOpen =
-          Boolean(query) ||
-          (!hasInitializedOpenVolumes && vol.id === "vol-1") ||
-          prevOpenVolumes.has(vol.id) ||
-          openVolumes.has(vol.id);
+        const isOpen = Boolean(query) || openVolumes.has(vol.id);
 
         return `
           <section class="card">
             <details data-vol-id="${esc(vol.id)}" ${isOpen ? "open" : ""}>
               <summary>
                 <span>${esc(vol.title)} <span class="meta">(${esc(vol.levels)})</span></span>
-                <span class="meta">${volDone} / ${branchQuests.length}</span>
+                <span class="meta" data-vol-count="${esc(vol.id)}">${volDone} / ${branchQuests.length}</span>
               </summary>
               <div class="quest-list">${rows}</div>
             </details>
           </section>
         `;
       }).join("");
+      isRebuildingVolumes = false;
 
-      hasInitializedOpenVolumes = true;
-      openVolumes = new Set(
-        Array.from(volumesContainer.querySelectorAll("details[data-vol-id]"))
-          .filter(el => el.open)
-          .map(el => el.dataset.volId)
-      );
+      updateSummaries();
     }
 
     function esc(s) {
@@ -333,8 +329,8 @@
       }[c]));
     }
 
-    // Track manual open/close toggles (toggle event doesn't bubble, so use capture phase)
     volumesContainer.addEventListener("toggle", e => {
+      if (isRebuildingVolumes) return;
       const details = e.target.closest("details[data-vol-id]");
       if (!details) return;
       const vid = details.dataset.volId;
@@ -351,7 +347,7 @@
       if (cb.checked && idx === -1) list.push(qid);
       if (!cb.checked && idx !== -1) list.splice(idx, 1);
       saveState();
-      render();
+      updateSummaries();
     });
 
     charSelect.addEventListener("change", () => {
