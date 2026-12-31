@@ -1,0 +1,338 @@
+{
+  "volumes": [
+    {
+      "id": "vol-1",
+      "title": "Volume I - The Legacy of Angmar",
+      "levels": "Levels 5–50",
+      "quests": [
+        {
+          "id": "v1-intro",
+          "branch": "shared",
+          "title": "Epic Introduction",
+          "url": "https://lotro-wiki.com/wiki/Introduction_Quests",
+          "desc": "Learn whether you have what it takes to become a hero of your race."
+        },
+        {
+          "id": "v1-pro",
+          "branch": "shared",
+          "title": "Prologue",
+          "url": "https://lotro-wiki.com/wiki/Prologue_Quests",
+          "desc": "Assist your homeland as dark forces threaten."
+        },
+        {
+          "id": "v1-bts-b1",
+          "branch": "bts",
+          "title": "Book I - The Doom of the Fallen City",
+          "url": "https://lotro-wiki.com/wiki/Category:Before_the_Shadow,_Book_1_Quests",
+          "desc": "Help Meneldir with investigating the Uruk presence in Swanfleet."
+        },
+        {
+          "id": "v1-bts-b2",
+          "branch": "bts",
+          "title": "Book II - The Dread of Herne",
+          "url": "https://lotro-wiki.com/wiki/Category:Before_the_Shadow,_Book_2_Quests",
+          "desc": "Protect the folk of Herne together with Boromir against the terror that passed through the town lately."
+        },
+        {
+          "id": "v1-bts-b3",
+          "branch": "bts",
+          "title": "Book III - The Crossing of Sarn Ford",
+          "url": "https://lotro-wiki.com/wiki/Category:Before_the_Shadow,_Book_3_Quests",
+          "desc": "Find out what transpired at Sarn Ford and search for the fallen ranger's instructions."
+        },
+        {
+          "id": "v1-soa-b1",
+          "branch": "soa",
+          "title": "Book I - Stirrings in the Darkness",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_1_Quests",
+          "desc": "Original Shadows of Angmar starter path through Bree-land and the Lone-lands."
+        },
+        {
+          "id": "v1-soa-b2",
+          "branch": "soa",
+          "title": "Book II - The Red Maid",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_2_Quests",
+          "desc": "Original Shadows of Angmar starter path in the Lone-lands."
+        },
+        {
+          "id": "v1-soa-b3",
+          "branch": "soa",
+          "title": "Book III - The Council of the North",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_3_Quests",
+          "desc": "Original Shadows of Angmar starter path in the North Downs."
+        },
+        {
+          "id": "v1-b4",
+          "branch": "shared",
+          "title": "Book IV - Chasing Shadows",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_4_Quests",
+          "desc": "From here the two starter experiences tie into each other. Search for the missing Black Rider in the Trollshaws."
+        },
+        {
+          "id": "v1-b5",
+          "branch": "shared",
+          "title": "Book V - The Last Refuge",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_5_Quests",
+          "desc": "Venture into the Misty Mountains and search for Skorgrím and the Black Rider with Glóin and Gimli."
+        },
+        {
+          "id": "v1-b6",
+          "branch": "shared",
+          "title": "Book VI - The Fires in the North",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_6_Quests",
+          "desc": "Uncover the secrets of Angmar's dreaded Watching Stones with the help of a Ranger in Aughaire.",
+          "note": "Allows passage through Rammas Deluon [0.6S, 29.8W] without instant defeat."
+        },
+        {
+          "id": "v1-b7",
+          "branch": "shared",
+          "title": "Book VII - The Hidden Hope",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_7_Quests",
+          "desc": "Find the hidden Ranger refuge in northern Angmar and assist them in rescuing Golodir.",
+          "note": "Grants key to the gates of Carn Dûm (Instance)."
+        },
+        {
+          "id": "v1-b8",
+          "branch": "shared",
+          "title": "Book VIII - The Scourge of the North",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_8_Quests",
+          "desc": "Rekindle Golodir's hope and help him defeat Mordirith in Carn Dûm."
+        },
+        {
+          "id": "v1-b9",
+          "branch": "shared",
+          "title": "Book IX - The Shores of Evendim",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_9_Quests",
+          "desc": "Uncover more about the mysterious Sara Oakheart while venturing to Barad Gúlaran."
+        },
+        {
+          "id": "v1-b10",
+          "branch": "shared",
+          "title": "Book X - The City of the Kings",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_10_Quests",
+          "desc": "Help the Dúnedain in the battle for Annúminas against the Angmarim."
+        },
+        {
+          "id": "v1-b11",
+          "branch": "shared",
+          "title": "Book XI - Prisoner of the Free Peoples",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_11_Quests",
+          "desc": "Explore Tâl Bruinen in the Trollshaws while searching for Narchuil."
+        },
+        {
+          "id": "v1-b12",
+          "branch": "shared",
+          "title": "Book XII - The Ashen Wastes",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_12_Quests",
+          "desc": "Rescue Laerdan and continue the search for Narchuil."
+        },
+        {
+          "id": "v1-b13",
+          "branch": "shared",
+          "title": "Book XIII - Doom of the Last-king",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_13_Quests",
+          "desc": "Attempt to locate the missing half of Narchuil in Forochel."
+        },
+        {
+          "id": "v1-b14",
+          "branch": "shared",
+          "title": "Book XIV - The Ring-forges of Eregion",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_14_Quests",
+          "desc": "Assist and pursue Laerdan as he tries to rescue his daughter."
+        },
+        {
+          "id": "v1-b15",
+          "branch": "shared",
+          "title": "Book XV - Daughter of Strife",
+          "url": "https://lotro-wiki.com/wiki/Category:Vol._I._Book_15_Quests",
+          "desc": "Help Narmeleth defeat Mordirith and Mordrambor once and for all."
+        }
+      ]
+    },
+    {
+      "id": "vol-2",
+      "title": "Volume II - The Mines of Moria",
+      "levels": "Levels 50–65",
+      "quests": [
+        { "id": "v2-pro", "branch": "shared", "title": "Prologue", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Prologue_Quests", "desc": "Assist the Fellowship as they prepare to leave Rivendell." },
+        { "id": "v2-b1", "branch": "shared", "title": "Book I - The Walls of Moria", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_1_Quests", "desc": "Assist Bósi's dwarvish expedition to clear the Hollin Gate." },
+        { "id": "v2-b2", "branch": "shared", "title": "Book II - Echoes in the Dark", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_2_Quests", "desc": "Help the Iron Garrison expedition establish a first foothold within Moria." },
+        { "id": "v2-b3", "branch": "shared", "title": "Book III - The Lord of Moria", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_3_Quests", "desc": "Assist the dwarves determined to retake their halls." },
+        { "id": "v2-b4", "branch": "shared", "title": "Book IV - Fire and Water", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_4_Quests", "desc": "Weather the orc counterattack." },
+        { "id": "v2-b5", "branch": "shared", "title": "Book V - Drums in the Deep", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_5_Quests", "desc": "Discover who allied with the orcs of Moria." },
+        { "id": "v2-b6", "branch": "shared", "title": "Book VI - The Shadowy Abyss", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_6_Quests", "desc": "Seek aid from Lothlórien and Galadriel." },
+        { "id": "v2-b7", "branch": "shared", "title": "Book VII - The Leaves of Lórien", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_7_Quests", "desc": "Reunite with the Fellowship and forge an alliance between Dwarves and Elves." },
+        { "id": "v2-b8", "branch": "shared", "title": "Book VIII - Scourge of Khazad-dûm", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_8_Quests", "desc": "Return to Moria to thwart the evil influence of Dol Guldur." },
+        { "id": "v2-b9", "branch": "shared", "title": "Book IX - Fortress of the Nazgul", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_9_Quests", "desc": "Join the Malledhrim to assault Dol Guldur." },
+        { "id": "v2-epi", "branch": "shared", "title": "Epilogue - Of Elves and Dwarves", "url": "https://lotro-wiki.com/wiki/Category:Vol._II._Book_9_Quests#Epilogues", "desc": "Resolve loose ends after the assault on Dol Guldur." }
+      ]
+    },
+    {
+      "id": "vol-3",
+      "title": "Volume III - Allies of the King",
+      "levels": "Levels 65–95",
+      "quests": [
+        { "id": "v3-pro", "branch": "shared", "title": "Prologue", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Prologue_Quests", "desc": "Answer the call of Elrond Halfelven." },
+        { "id": "v3-b1", "branch": "shared", "title": "Book I - Oath of the Rangers", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_1_Quests", "desc": "Travel throughout Eriador to gather the Grey Company." },
+        { "id": "v3-b2", "branch": "shared", "title": "Book II - Ride of the Grey Company", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_2_Quests", "desc": "Assist the Rangers in Enedwaith." },
+        { "id": "v3-b3", "branch": "shared", "title": "Book III - Echoes of the Dead", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_3_Quests", "desc": "Discover more about the dwarf Nár." },
+        { "id": "v3-b4", "branch": "shared", "title": "Book IV - Rise of Isengard", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_4_Quests", "desc": "Uncover Saruman's influence in Dunland." },
+        { "id": "v3-b5", "branch": "shared", "title": "Book V - The Prince of Rohan", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_5_Quests", "desc": "Aid Prince Théodred at the Fords of the Isen." },
+        { "id": "v3-b6", "branch": "shared", "title": "Book VI - Mists of the Anduin", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_6_Quests", "desc": "Witness Gandalf the White and ride south past the Great River." },
+        { "id": "v3-b7", "branch": "shared", "title": "Book VII - A Fellowship Endangered", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_7_Quests", "desc": "Lead a fellowship to discover the Fellowship's fate." },
+        { "id": "v3-b8", "branch": "shared", "title": "Book VIII - Into the Riddermark", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_8_Quests", "desc": "Pursue the Uruk-hai across Rohan." },
+        { "id": "v3-b9", "branch": "shared", "title": "Book IX - The Third Marshal", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_9_Quests", "desc": "Ride with Éomer." },
+        { "id": "v3-b10", "branch": "shared", "title": "Book X - Snows of Wildermore", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_10_Quests", "desc": "Investigate lost contact in Wildermore." },
+        { "id": "v3-b11", "branch": "shared", "title": "Book XI - The Golden Hall", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_11_Quests", "desc": "Prepare Théoden's people for war." },
+        { "id": "v3-b12", "branch": "shared", "title": "Book XII - War in the Westemnet", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_12_Quests", "desc": "Aid West Rohan against Saruman's forces." },
+        { "id": "v3-b13", "branch": "shared", "title": "Book XIII - Helm's Deep", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_13_Quests", "desc": "Join the Rohirrim at the Hornburg." },
+        { "id": "v3-b14", "branch": "shared", "title": "Book XIV - The Waters of Isengard", "url": "https://lotro-wiki.com/wiki/Category:Vol._III._Book_14_Quests", "desc": "Confront Saruman in Isengard." }
+      ]
+    },
+    {
+      "id": "vol-4",
+      "title": "Volume IV - The Strength of Sauron",
+      "levels": "Levels 95–105",
+      "quests": [
+        { "id": "v4-b1", "branch": "shared", "title": "Book I - The Road to Gondor", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_1_Quests", "desc": "Travel south into Gondor and to Dol Amroth." },
+        { "id": "v4-b2", "branch": "shared", "title": "Book II - The Dawnless Day", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_2_Quests", "desc": "Aid Aragorn in retaking Pelargir." },
+        { "id": "v4-b3", "branch": "shared", "title": "Book III - Voices of the Past", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_3_Quests", "desc": "Prepare for the battle in Osgiliath." },
+        { "id": "v4-b4", "branch": "shared", "title": "Book IV - Siege of the White City", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_4_Quests", "desc": "Defend Minas Tirith." },
+        { "id": "v4-b5", "branch": "shared", "title": "Book V - The Ride of the Rohirrim", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_5_Quests", "desc": "Guide Rohan's armies toward Minas Tirith." },
+        { "id": "v4-b6", "branch": "shared", "title": "Book VI - The Battle of the Pelennor Fields", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_6_Quests", "desc": "Fight in the final defense of Minas Tirith." },
+        { "id": "v4-b7", "branch": "shared", "title": "Book VII - The Trap", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_7_Quests", "desc": "Escort Aragorn through North Ithilien." },
+        { "id": "v4-b8", "branch": "shared", "title": "Book VIII - The Black Gate", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_8_Quests", "desc": "Confront Sauron's forces at the Black Gate." },
+        { "id": "v4-b9", "branch": "shared", "title": "Book IX - The Ring Of Power", "url": "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_9_Quests", "desc": "Witness the fate of the One Ring." }
+      ]
+    },
+    {
+      "id": "vol-5",
+      "title": "Volume V - The Peace of Middle-earth",
+      "levels": "Levels 20–160",
+      "quests": [
+        { "id": "v5-b1", "branch": "shared", "title": "Book I - A Time of Celebration", "url": "https://lotro-wiki.com/wiki/Category:Vol._V._Book_1_Quests", "desc": "Join the wedding of Aragorn and Arwen." }
+      ]
+    },
+    {
+      "id": "bbm",
+      "title": "The Black Book of Mordor",
+      "levels": "Levels 105–130",
+      "quests": [
+        { "id": "bbm-1", "branch": "shared", "title": "Chapter 1 - Where the Shadows Lie", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_1_Quests", "desc": "Confront lingering malice in Mordor." },
+        { "id": "bbm-2", "branch": "shared", "title": "Chapter 2 - The Light of Eärendil", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_2_Quests", "desc": "Investigate a tainted artifact from Durthang." },
+        { "id": "bbm-3", "branch": "shared", "title": "Chapter 3 - The Gúrzyul", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_3_Quests", "desc": "Track Sauron's lieutenants on Gorgoroth." },
+        { "id": "bbm-4", "branch": "shared", "title": "Chapter 4 - Union of Evil", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_4_Quests", "desc": "Stop Lhaereth the Stained." },
+        { "id": "bbm-5", "branch": "shared", "title": "Chapter 5 - Legacy of the Necromancer", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_5_Quests", "desc": "Assault Dol Guldur with Elves." },
+        { "id": "bbm-6", "branch": "shared", "title": "Chapter 6 - Wood, Lake, Mountain, and Stone", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_6_Quests", "desc": "Chase the Weeping Warrior north." },
+        { "id": "bbm-7", "branch": "shared", "title": "Chapter 7 - The Tales of Khîl", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_7_Quests", "desc": "Aid Erebor and Ironhill dwarves." },
+        { "id": "bbm-8", "branch": "shared", "title": "Chapter 8 - A Land of Dragons", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_8_Quests", "desc": "Aid Durin in the Grey Mountains." },
+        { "id": "bbm-9", "branch": "shared", "title": "Chapter 9 - Challenging the Zhélruka", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_9_Quests", "desc": "Aid the Zhélruka against Karazgar." },
+        { "id": "bbm-10", "branch": "shared", "title": "Chapter 10 - Aiding the Wilderfolk", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_10_Quests", "desc": "Aid Beornings in the Vales of Anduin." },
+        { "id": "bbm-i1", "branch": "shared", "title": "Interlude: Shades in the Swamp - The Maiden's Trial", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Interlude:_Shades_in_the_Swamp_Quests", "desc": "Investigate Gladden Fields." },
+        { "id": "bbm-11", "branch": "shared", "title": "Chapter 11 - A Window on the Past", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_11_Quests", "desc": "Hear tales of the Last Alliance." },
+        { "id": "bbm-12", "branch": "shared", "title": "Chapter 12 - The Siege of Barad-dûr", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_12_Quests", "desc": "Learn of the breaking of Barad-dûr." },
+        { "id": "bbm-13", "branch": "shared", "title": "Chapter 13 - The Vale of Sorcery", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_13_Quests", "desc": "Join Faramir in the Morgul Vale." },
+        { "id": "bbm-14", "branch": "shared", "title": "Chapter 14 - The Reclamation of Minas Ithil", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_14_Quests", "desc": "Enter Minas Morgul." },
+        { "id": "bbm-epi", "branch": "shared", "title": "Epilogue", "url": "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Epilogue_Quests", "desc": "Final secrets of the Black Book." }
+      ]
+    },
+    {
+      "id": "durin",
+      "title": "The Legacy of Durin and the Trials of the Dwarves",
+      "levels": "Levels 130–140",
+      "quests": [
+        { "id": "d-1", "branch": "shared", "title": "Chapter 1 - An Echo in the Mountains", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_1_Quests", "desc": "Keep peace in Skarháld." },
+        { "id": "d-2", "branch": "shared", "title": "Chapter 2 - Inspecting the Wells", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_2_Quests", "desc": "Scout the Wells of Langflood." },
+        { "id": "d-3", "branch": "shared", "title": "Chapter 3 - Closing in on Gundabad", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_3_Quests", "desc": "March into Elderslade." },
+        { "id": "d-4", "branch": "shared", "title": "Chapter 4 - A First Confrontation", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_4_Quests", "desc": "Begin the War of Three Peaks." },
+        { "id": "d-i1", "branch": "shared", "title": "Interlude: Blood of Azog - Assaulting Khazad-Dûm", "url": "https://lotro-wiki.com/wiki/Category:Blood_of_Azog_Quests", "desc": "Study dwarf-orc history." },
+        { "id": "d-5", "branch": "shared", "title": "Chapter 5 - The Mighty Court of Máttugard", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_5_Quests", "desc": "Enter Gundabad." },
+        { "id": "d-6", "branch": "shared", "title": "Chapter 6 - The Sculptors Apprentice", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_6_Quests", "desc": "Watch over Eskil Bloodthumb." },
+        { "id": "d-7", "branch": "shared", "title": "Chapter 7 - Into the North", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_7_Quests", "desc": "Journey into Pit of Stonejaws and Câr Bronach." },
+        { "id": "d-8", "branch": "shared", "title": "Chapter 8 - The Secrets of Durthuzâram", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_8_Quests", "desc": "Discover Clovengap." },
+        { "id": "d-9", "branch": "shared", "title": "Chapter 9 - A Traitors Deal", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_9_Quests", "desc": "Help Durin gather intelligence." },
+        { "id": "d-10", "branch": "shared", "title": "Chapter 10 - Rebelling Dwarves", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_10_Quests", "desc": "Uncover who is watching in Gundabad." },
+        { "id": "d-11", "branch": "shared", "title": "Chapter 11 - The Last Dwarrowmoot", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_11_Quests", "desc": "Prepare for the final Gundabad confrontation." },
+        { "id": "d-epi", "branch": "shared", "title": "Epilogue", "url": "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Epilogue_Quests", "desc": "Say farewell to Mount Gundabad." },
+        { "id": "d-i2", "branch": "shared", "title": "Interlude - The Stone of Rhudaur", "url": "https://lotro-wiki.com/wiki/Category:Angmar_Reborn_Quests", "desc": "Trace the Tauressar into Angmar." }
+      ]
+    },
+    {
+      "id": "waves",
+      "title": "The Song of Waves and Wind",
+      "levels": "Endgame / Umbar",
+      "quests": [
+        { "id": "w-1", "branch": "shared", "title": "Chapter 1 - Castamir's Shadow", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_1_Quests", "desc": "Learn of Umbar and the Heirs of Castamir." },
+        { "id": "w-2", "branch": "shared", "title": "Chapter 2 - Of Dwarves and Swans", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_2_Quests", "desc": "Follow King Elessar to Furukzahar and Dol Amroth." },
+        { "id": "w-3", "branch": "shared", "title": "Chapter 3 - The Lands of Langstrand", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_3_Quests", "desc": "Bring word to Anfalas." },
+        { "id": "w-4", "branch": "shared", "title": "Chapter 4 - Knight of the Green Hills", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_4_Quests", "desc": "Travel to Pinnath Gelin." },
+        { "id": "w-5", "branch": "shared", "title": "Chapter 5 - The Voyage of the Wave-hunter", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_5_Quests", "desc": "Rescue mission in the Shield Isles." },
+        { "id": "w-6", "branch": "shared", "title": "Chapter 6 - The City of Corsairs", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_6_Quests", "desc": "Approach Umbar Baharbêl." },
+        { "id": "w-7", "branch": "shared", "title": "Chapter 7 - Every River Leads to the Sea", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_7_Quests", "desc": "Infiltrate the Citadel of Winds." },
+        { "id": "w-8", "branch": "shared", "title": "Chapter 8 - A New Dawn for Umbar", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_8_Quests", "desc": "Guide Umbar toward renewal." },
+        { "id": "w-9", "branch": "shared", "title": "Chapter 9 - The Beast Below", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_9_Quests", "desc": "Search Umbar-môkh for the Sea-beast." },
+        { "id": "w-10", "branch": "shared", "title": "Chapter 10 - The Lands of Shagâna", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_10_Quests", "desc": "Pursue traitors into Shagâna." },
+        { "id": "w-11", "branch": "shared", "title": "Chapter 11 - Among Enemies", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_11_Quests", "desc": "Push through Khûd Zagin." },
+        { "id": "w-12", "branch": "shared", "title": "Chapter 12 - Something Has Awoken", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_12_Quests", "desc": "Investigate what haunts Shagâna." },
+        { "id": "w-13", "branch": "shared", "title": "Chapter 13 - The Dagor Carlanthir", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_13_Quests", "desc": "Fight in the Dagor Carlanthir." },
+        { "id": "w-14", "branch": "shared", "title": "Chapter 14 - Assessing the Lâg Dávrit", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_14_Quests", "desc": "Track the Thardúth in Mûr Ghala." },
+        { "id": "w-15", "branch": "shared", "title": "Chapter 15 - City of Scholars", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_15_Quests", "desc": "Sojourn to Kighân and Zajâna." },
+        { "id": "w-16", "branch": "shared", "title": "Chapter 16 - The Dried Lake", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_16_Quests", "desc": "Explore An Shêru and Idagâl." },
+        { "id": "w-17", "branch": "shared", "title": "Chapter 17 - The Fearwater", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_17_Quests", "desc": "Brave the shores of Sûg Nidar." },
+        { "id": "w-18", "branch": "shared", "title": "Chapter 18 - Outrunning the Wind", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_18_Quests", "desc": "Stop Nakási and Balakhâd." },
+        { "id": "w-epi", "branch": "shared", "title": "Epilogue", "url": "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Epilogue_Quests", "desc": "Uncover final revelations." }
+      ]
+    },
+    {
+      "id": "verses",
+      "title": "...and the Verses of Victory",
+      "levels": "Level 160",
+      "quests": [
+        { "id": "vv-1", "branch": "shared", "title": "Chapter 1 - Beyond Gorgoroth", "url": "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_1_Quests", "desc": "Follow Lhaereth's trail into Draugardh." },
+        { "id": "vv-2", "branch": "shared", "title": "Chapter 2 - The Fields of Parth Rhavas", "url": "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_2_Quests", "desc": "Protect Parth Rhavas from the Gaurhoth." },
+        { "id": "vv-3", "branch": "shared", "title": "Chapter 3 - In Search of the Scattered", "url": "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_3_Quests", "desc": "Search Nan Ogol for abducted villagers." },
+        { "id": "vv-4", "branch": "shared", "title": "Chapter 4 - A Shift in Power", "url": "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_4_Quests", "desc": "Form an uneasy alliance in Nan Ogol." },
+        { "id": "vv-5", "branch": "shared", "title": "Chapter 5 - Deep Beneath Guruthos", "url": "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_5_Quests", "desc": "Rescue mission in Bâr Guruthos." }
+      ]
+    }
+  ],
+  "deeds": [
+    {
+      "name": "A Light from the Shadow",
+      "req": [
+        "v1-bts-b1|v1-soa-b1",
+        "v1-bts-b2|v1-soa-b2",
+        "v1-bts-b3|v1-soa-b3",
+        "v1-b4",
+        "v1-b5",
+        "v1-b6",
+        "v1-b7",
+        "v1-b8"
+      ]
+    },
+    {
+      "name": "Bearer of Hope",
+      "req": ["v1-b9", "v1-b10", "v1-b11", "v1-b12", "v1-b13", "v1-b14", "v1-b15"]
+    },
+    {
+      "name": "Avenger of Khazad-dûm",
+      "req": ["v2-b1", "v2-b2", "v2-b3", "v2-b4", "v2-b5", "v2-b6"]
+    },
+    {
+      "name": "Stalwart against the Shadow",
+      "req": ["v2-b7", "v2-b8", "v2-b9"]
+    },
+    {
+      "name": "Friend to the Heir of Isildur",
+      "req": ["v3-b1", "v3-b2", "v3-b3", "v3-b4", "v3-b5", "v3-b6", "v3-b7", "v3-b8", "v3-b9", "v3-b10", "v3-b11", "v3-b12", "v3-b13", "v3-b14"]
+    },
+    {
+      "name": "Strength of Sauron Emote",
+      "req": ["v4-b1", "v4-b2", "v4-b3", "v4-b4", "v4-b5", "v4-b6", "v4-b7", "v4-b8", "v4-b9"]
+    },
+    {
+      "name": "Black Book of Mordor",
+      "req": ["bbm-1", "bbm-2", "bbm-3", "bbm-4", "bbm-5", "bbm-6", "bbm-7", "bbm-8", "bbm-9", "bbm-10", "bbm-11", "bbm-12", "bbm-13", "bbm-14"]
+    }
+  ]
+}

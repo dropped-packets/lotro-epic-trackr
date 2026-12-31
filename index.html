@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LOTRO Epic Quest Tracker</title>
+  <style>
+    :root {
+      --bg: #121316;
+      --panel: #1b1d22;
+      --panel-2: #23262d;
+      --text: #eceef2;
+      --muted: #a4abb8;
+      --accent: #d4a853;
+      --accent-soft: rgba(212, 168, 83, 0.16);
+      --border: #2f343f;
+      --ok: #55b881;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(18, 19, 22, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input, button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #141518; font-weight: 600; border: none; }
+    .progress-row { margin-top: 12px; display: flex; gap: 12px; align-items: center; }
+    .bar {
+      flex: 1;
+      height: 10px;
+      background: var(--panel-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar > div { height: 100%; background: var(--ok); width: 0%; transition: width 0.2s ease; }
+    main { padding: 20px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-2);
+      font-weight: 600;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+    .meta { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+    .quest-list { padding: 8px 16px 14px; }
+    .quest {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .quest:last-child { border-bottom: none; }
+    .quest input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent); }
+    .quest-title { font-weight: 600; }
+    .quest-title a { color: var(--text); text-decoration: none; }
+    .quest-title a:hover { color: var(--accent); text-decoration: underline; }
+    .quest-desc { color: var(--muted); font-size: 0.86rem; }
+    .note {
+      margin-top: 4px;
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+    .deed {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.9rem;
+    }
+    .deed:last-child { border-bottom: none; }
+    .badge-done { color: var(--ok); font-weight: 600; }
+    .badge-todo { color: var(--muted); }
+    .hidden-file { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <h1>LOTRO Epic Quest Tracker</h1>
+        <div class="controls">
+          <select id="charSelect" aria-label="Select character"></select>
+          <button id="addCharBtn" type="button">+ Character</button>
+          <button id="delCharBtn" type="button">Delete</button>
+          <input id="searchInput" type="search" placeholder="Filter books/chapters..." />
+          <button id="exportBtn" type="button">Export JSON</button>
+          <button id="importBtn" type="button">Import JSON</button>
+          <input id="importFile" class="hidden-file" type="file" accept="application/json" />
+        </div>
+      </div>
+      <div class="progress-row">
+        <div class="bar"><div id="overallBar"></div></div>
+        <span id="overallText" class="meta">0 / 0 (0%)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <details open>
+        <summary>
+          <span>Epic Deeds</span>
+          <span id="deedsSummary" class="meta">0 / 0</span>
+        </summary>
+        <div id="deedsList" class="quest-list"></div>
+      </details>
+    </section>
+    <div id="volumesContainer"></div>
+  </main>
+
+  <script>
+    // 1. EMBEDDED EPIC DATA (sourced from your notebook)
+    const EPIC_DATA = [
+      {
+        id: "vol-1",
+        title: "Volume I - The Legacy of Angmar",
+        levels: "Levels 5–50",
+        quests: [
+          { id: "v1-intro", title: "Epic Introduction", url: "https://lotro-wiki.com/wiki/Introduction_Quests", desc: "Learn whether you have what it takes to become a hero of your race." },
+          { id: "v1-pro", title: "Prologue", url: "https://lotro-wiki.com/wiki/Prologue_Quests", desc: "Assist your homeland as dark forces threaten." },
+          { id: "v1-b1", title: "Book I - The Doom of the Fallen City (Before the Shadow)", url: "https://lotro-wiki.com/wiki/Category:Before_the_Shadow,_Book_1_Quests", desc: "Help Meneldir with investigating the Uruk presence in Swanfleet." },
+          { id: "v1-b2", title: "Book II - The Dread of Herne (Before the Shadow)", url: "https://lotro-wiki.com/wiki/Category:Before_the_Shadow,_Book_2_Quests", desc: "Protect the folk of Herne together with Boromir." },
+          { id: "v1-b3", title: "Book III - The Crossing of Sarn Ford (Before the Shadow)", url: "https://lotro-wiki.com/wiki/Category:Before_the_Shadow,_Book_3_Quests", desc: "Find out what transpired at Sarn Ford." },
+          { id: "v1-b4", title: "Book IV - Chasing Shadows", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_4_Quests", desc: "Search for the missing Black Rider in the Trollshaws." },
+          { id: "v1-b5", title: "Book V - The Last Refuge", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_5_Quests", desc: "Venture into the Misty Mountains with Glóin and Gimli." },
+          { id: "v1-b6", title: "Book VI - The Fires in the North", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_6_Quests", desc: "Uncover the secrets of Angmar's Watching Stones.", note: "Allows passage through Rammas Deluon without instant defeat." },
+          { id: "v1-b7", title: "Book VII - The Hidden Hope", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_7_Quests", desc: "Rescue Golodir in northern Angmar.", note: "Grants key to Carn Dûm (Instance)." },
+          { id: "v1-b8", title: "Book VIII - The Scourge of the North", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_8_Quests", desc: "Help Golodir against Mordirith in Carn Dûm." },
+          { id: "v1-b9", title: "Book IX - The Shores of Evendim", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_9_Quests", desc: "Uncover more about Sara Oakheart." },
+          { id: "v1-b10", title: "Book X - The City of the Kings", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_10_Quests", desc: "Battle for Annúminas against the Angmarim." },
+          { id: "v1-b11", title: "Book XI - Prisoner of the Free Peoples", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_11_Quests", desc: "Explore Tâl Bruinen searching for Narchuil." },
+          { id: "v1-b12", title: "Book XII - The Ashen Wastes", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_12_Quests", desc: "Rescue Laerdan and continue searching for Narchuil." },
+          { id: "v1-b13", title: "Book XIII - Doom of the Last-king", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_13_Quests", desc: "Locate the missing half of Narchuil in Forochel." },
+          { id: "v1-b14", title: "Book XIV - The Ring-forges of Eregion", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_14_Quests", desc: "Pursue Laerdan to rescue his daughter." },
+          { id: "v1-b15", title: "Book XV - Daughter of Strife", url: "https://lotro-wiki.com/wiki/Category:Vol._I._Book_15_Quests", desc: "Help Narmeleth defeat Mordirith and Mordrambor." }
+        ]
+      },
+      {
+        id: "vol-2",
+        title: "Volume II - The Mines of Moria",
+        levels: "Levels 50–65",
+        quests: [
+          { id: "v2-pro", title: "Prologue", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Prologue_Quests", desc: "Assist the Fellowship leaving Rivendell." },
+          { id: "v2-b1", title: "Book I - The Walls of Moria", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_1_Quests", desc: "Clear the Hollin Gate with Bósi." },
+          { id: "v2-b2", title: "Book II - Echoes in the Dark", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_2_Quests", desc: "Establish a foothold within Moria." },
+          { id: "v2-b3", title: "Book III - The Lord of Moria", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_3_Quests", desc: "Assist the dwarves retaking their halls." },
+          { id: "v2-b4", title: "Book IV - Fire and Water", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_4_Quests", desc: "Weather the orc counterattack." },
+          { id: "v2-b5", title: "Book V - Drums in the Deep", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_5_Quests", desc: "Uncover who allied with Moria's orcs." },
+          { id: "v2-b6", title: "Book VI - The Shadowy Abyss", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_6_Quests", desc: "Seek aid from Lothlórien and Galadriel." },
+          { id: "v2-b7", title: "Book VII - The Leaves of Lórien", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_7_Quests", desc: "Forge an alliance between Dwarves and Elves." },
+          { id: "v2-b8", title: "Book VIII - Scourge of Khazad-dûm", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_8_Quests", desc: "Return to Moria to thwart Dol Guldur's influence." },
+          { id: "v2-b9", title: "Book IX - Fortress of the Nazgul", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_9_Quests", desc: "Assault Dol Guldur with the Malledhrim." },
+          { id: "v2-epi", title: "Epilogue - Of Elves and Dwarves", url: "https://lotro-wiki.com/wiki/Category:Vol._II._Book_9_Quests#Epilogues", desc: "Resolve loose ends after Dol Guldur." }
+        ]
+      },
+      {
+        id: "vol-3",
+        title: "Volume III - Allies of the King",
+        levels: "Levels 65–95",
+        quests: [
+          { id: "v3-pro", title: "Prologue", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Prologue_Quests", desc: "Answer Elrond's call." },
+          { id: "v3-b1", title: "Book I - Oath of the Rangers", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_1_Quests", desc: "Gather the Grey Company across Eriador." },
+          { id: "v3-b2", title: "Book II - Ride of the Grey Company", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_2_Quests", desc: "Assist the Rangers in Enedwaith." },
+          { id: "v3-b3", title: "Book III - Echoes of the Dead", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_3_Quests", desc: "Learn more about the dwarf Nár." },
+          { id: "v3-b4", title: "Book IV - Rise of Isengard", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_4_Quests", desc: "Uncover Saruman's influence in Dunland." },
+          { id: "v3-b5", title: "Book V - The Prince of Rohan", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_5_Quests", desc: "Aid Prince Théodred at the Fords of the Isen." },
+          { id: "v3-b6", title: "Book VI - Mists of the Anduin", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_6_Quests", desc: "Witness Gandalf the White and ride toward Rohan." },
+          { id: "v3-b7", title: "Book VII - A Fellowship Endangered", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_7_Quests", desc: "Lead a fellowship to discover the Fellowship's fate." },
+          { id: "v3-b8", title: "Book VIII - Into the Riddermark", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_8_Quests", desc: "Pursue the Uruk-hai across Rohan." },
+          { id: "v3-b9", title: "Book IX - The Third Marshal", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_9_Quests", desc: "Ride with Éomer." },
+          { id: "v3-b10", title: "Book X - Snows of Wildermore", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_10_Quests", desc: "Investigate lost contact in Wildermore." },
+          { id: "v3-b11", title: "Book XI - The Golden Hall", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_11_Quests", desc: "Prepare Théoden's people for war." },
+          { id: "v3-b12", title: "Book XII - War in the Westemnet", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_12_Quests", desc: "Aid West Rohan against Saruman's forces." },
+          { id: "v3-b13", title: "Book XIII - Helm's Deep", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_13_Quests", desc: "Join the Rohirrim at the Hornburg." },
+          { id: "v3-b14", title: "Book XIV - The Waters of Isengard", url: "https://lotro-wiki.com/wiki/Category:Vol._III._Book_14_Quests", desc: "Confront Saruman in Isengard." }
+        ]
+      },
+      {
+        id: "vol-4",
+        title: "Volume IV - The Strength of Sauron",
+        levels: "Levels 95–105",
+        quests: [
+          { id: "v4-b1", title: "Book I - The Road to Gondor", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_1_Quests", desc: "Travel to Dol Amroth." },
+          { id: "v4-b2", title: "Book II - The Dawnless Day", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_2_Quests", desc: "Aid Aragorn in retaking Pelargir." },
+          { id: "v4-b3", title: "Book III - Voices of the Past", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_3_Quests", desc: "Prepare for the battle in Osgiliath." },
+          { id: "v4-b4", title: "Book IV - Siege of the White City", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_4_Quests", desc: "Defend Minas Tirith." },
+          { id: "v4-b5", title: "Book V - The Ride of the Rohirrim", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_5_Quests", desc: "Guide Rohan's armies toward Minas Tirith." },
+          { id: "v4-b6", title: "Book VI - The Battle of the Pelennor Fields", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_6_Quests", desc: "Fight in the final defense of Minas Tirith." },
+          { id: "v4-b7", title: "Book VII - The Trap", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_7_Quests", desc: "Escort Aragorn through North Ithilien." },
+          { id: "v4-b8", title: "Book VIII - The Black Gate", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_8_Quests", desc: "Confront Sauron's forces at the Black Gate." },
+          { id: "v4-b9", title: "Book IX - The Ring Of Power", url: "https://lotro-wiki.com/wiki/Category:Vol._IV._Book_9_Quests", desc: "Witness the fate of the One Ring." }
+        ]
+      },
+      {
+        id: "vol-5",
+        title: "Volume V - The Peace of Middle-earth",
+        levels: "Levels 20–160",
+        quests: [
+          { id: "v5-b1", title: "Book I - A Time of Celebration", url: "https://lotro-wiki.com/wiki/Category:Vol._V._Book_1_Quests", desc: "Join the wedding of Aragorn and Arwen." }
+        ]
+      },
+      {
+        id: "bbm",
+        title: "The Black Book of Mordor",
+        levels: "Levels 105–130",
+        quests: [
+          { id: "bbm-1", title: "Chapter 1 - Where the Shadows Lie", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_1_Quests", desc: "Confront lingering malice in Mordor." },
+          { id: "bbm-2", title: "Chapter 2 - The Light of Eärendil", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_2_Quests", desc: "Investigate a tainted artifact from Durthang." },
+          { id: "bbm-3", title: "Chapter 3 - The Gúrzyul", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_3_Quests", desc: "Track Sauron's lieutenants on Gorgoroth." },
+          { id: "bbm-4", title: "Chapter 4 - Union of Evil", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_4_Quests", desc: "Stop Lhaereth the Stained." },
+          { id: "bbm-5", title: "Chapter 5 - Legacy of the Necromancer", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_5_Quests", desc: "Assault Dol Guldur with Elves." },
+          { id: "bbm-6", title: "Chapter 6 - Wood, Lake, Mountain, and Stone", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_6_Quests", desc: "Chase the Weeping Warrior north." },
+          { id: "bbm-7", title: "Chapter 7 - The Tales of Khîl", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_7_Quests", desc: "Aid Erebor and Ironhill dwarves." },
+          { id: "bbm-8", title: "Chapter 8 - A Land of Dragons", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_8_Quests", desc: "Aid Durin in the Grey Mountains." },
+          { id: "bbm-9", title: "Chapter 9 - Challenging the Zhélruka", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_9_Quests", desc: "Aid the Zhélruka against Karazgar." },
+          { id: "bbm-10", title: "Chapter 10 - Aiding the Wilderfolk", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_10_Quests", desc: "Aid Beornings in the Vales of Anduin." },
+          { id: "bbm-i1", title: "Interlude: Shades in the Swamp - The Maiden's Trial", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Interlude:_Shades_in_the_Swamp_Quests", desc: "Investigate Gladden Fields." },
+          { id: "bbm-11", title: "Chapter 11 - A Window on the Past", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_11_Quests", desc: "Hear tales of the Last Alliance." },
+          { id: "bbm-12", title: "Chapter 12 - The Siege of Barad-dûr", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_12_Quests", desc: "Learn of the breaking of Barad-dûr." },
+          { id: "bbm-13", title: "Chapter 13 - The Vale of Sorcery", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_13_Quests", desc: "Join Faramir in the Morgul Vale." },
+          { id: "bbm-14", title: "Chapter 14 - The Reclamation of Minas Ithil", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Chapter_14_Quests", desc: "Enter Minas Morgul." },
+          { id: "bbm-epi", title: "Epilogue", url: "https://lotro-wiki.com/wiki/Category:The_Black_Book_of_Mordor:_Epilogue_Quests", desc: "Final secrets of the Black Book." }
+        ]
+      },
+      {
+        id: "durin",
+        title: "The Legacy of Durin and the Trials of the Dwarves",
+        levels: "Levels 130–140",
+        quests: [
+          { id: "d-1", title: "Chapter 1 - An Echo in the Mountains", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_1_Quests", desc: "Keep peace in Skarháld." },
+          { id: "d-2", title: "Chapter 2 - Inspecting the Wells", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_2_Quests", desc: "Scout the Wells of Langflood." },
+          { id: "d-3", title: "Chapter 3 - Closing in on Gundabad", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_3_Quests", desc: "March into Elderslade." },
+          { id: "d-4", title: "Chapter 4 - A First Confrontation", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_4_Quests", desc: "Begin the War of Three Peaks." },
+          { id: "d-i1", title: "Interlude: Blood of Azog - Assaulting Khazad-Dûm", url: "https://lotro-wiki.com/wiki/Category:Blood_of_Azog_Quests", desc: "Study dwarf-orc history." },
+          { id: "d-5", title: "Chapter 5 - The Mighty Court of Máttugard", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_5_Quests", desc: "Enter Gundabad." },
+          { id: "d-6", title: "Chapter 6 - The Sculptors Apprentice", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_6_Quests", desc: "Watch over Eskil Bloodthumb." },
+          { id: "d-7", title: "Chapter 7 - Into the North", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_7_Quests", desc: "Journey into Pit of Stonejaws and Câr Bronach." },
+          { id: "d-8", title: "Chapter 8 - The Secrets of Durthuzâram", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_8_Quests", desc: "Discover Clovengap." },
+          { id: "d-9", title: "Chapter 9 - A Traitors Deal", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_9_Quests", desc: "Help Durin gather intelligence." },
+          { id: "d-10", title: "Chapter 10 - Rebelling Dwarves", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_10_Quests", desc: "Uncover who is watching in Gundabad." },
+          { id: "d-11", title: "Chapter 11 - The Last Dwarrowmoot", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Chapter_11_Quests", desc: "Prepare for the final Gundabad confrontation." },
+          { id: "d-epi", title: "Epilogue", url: "https://lotro-wiki.com/wiki/Category:The_Legacy_of_Durin_and_the_Trials_of_the_Dwarves:_Epilogue_Quests", desc: "Say farewell to Mount Gundabad." },
+          { id: "d-i2", title: "Interlude - The Stone of Rhudaur", url: "https://lotro-wiki.com/wiki/Category:Angmar_Reborn_Quests", desc: "Trace the Tauressar into Angmar." }
+        ]
+      },
+      {
+        id: "waves",
+        title: "The Song of Waves and Wind",
+        levels: "Endgame / Umbar",
+        quests: [
+          { id: "w-1", title: "Chapter 1 - Castamir's Shadow", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_1_Quests", desc: "Learn of Umbar and the Heirs of Castamir." },
+          { id: "w-2", title: "Chapter 2 - Of Dwarves and Swans", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_2_Quests", desc: "Follow King Elessar to Furukzahar and Dol Amroth." },
+          { id: "w-3", title: "Chapter 3 - The Lands of Langstrand", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_3_Quests", desc: "Bring word to Anfalas." },
+          { id: "w-4", title: "Chapter 4 - Knight of the Green Hills", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_4_Quests", desc: "Travel to Pinnath Gelin." },
+          { id: "w-5", title: "Chapter 5 - The Voyage of the Wave-hunter", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_5_Quests", desc: "Rescue mission in the Shield Isles." },
+          { id: "w-6", title: "Chapter 6 - The City of Corsairs", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_6_Quests", desc: "Approach Umbar Baharbêl." },
+          { id: "w-7", title: "Chapter 7 - Every River Leads to the Sea", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_7_Quests", desc: "Infiltrate the Citadel of Winds." },
+          { id: "w-8", title: "Chapter 8 - A New Dawn for Umbar", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_8_Quests", desc: "Guide Umbar toward renewal." },
+          { id: "w-9", title: "Chapter 9 - The Beast Below", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_9_Quests", desc: "Search Umbar-môkh for the Sea-beast." },
+          { id: "w-10", title: "Chapter 10 - The Lands of Shagâna", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_10_Quests", desc: "Pursue traitors into Shagâna." },
+          { id: "w-11", title: "Chapter 11 - Among Enemies", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_11_Quests", desc: "Push through Khûd Zagin." },
+          { id: "w-12", title: "Chapter 12 - Something Has Awoken", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_12_Quests", desc: "Investigate what haunts Shagâna." },
+          { id: "w-13", title: "Chapter 13 - The Dagor Carlanthir", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_13_Quests", desc: "Fight in the Dagor Carlanthir." },
+          { id: "w-18", title: "Chapter 18 - Outrunning the Wind", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Chapter_18_Quests", desc: "Stop Nakási and Balakhâd." },
+          { id: "w-epi", title: "Epilogue", url: "https://lotro-wiki.com/wiki/Category:The_Song_of_Waves_and_Wind:_Epilogue_Quests", desc: "Uncover final revelations." }
+        ]
+      },
+      {
+        id: "verses",
+        title: "...and the Verses of Victory",
+        levels: "Level 160",
+        quests: [
+          { id: "vv-1", title: "Chapter 1 - Beyond Gorgoroth", url: "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_1_Quests", desc: "Follow Lhaereth's trail into Draugardh." },
+          { id: "vv-2", title: "Chapter 2 - The Fields of Parth Rhavas", url: "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_2_Quests", desc: "Protect Parth Rhavas from the Gaurhoth." },
+          { id: "vv-3", title: "Chapter 3 - In Search of the Scattered", url: "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_3_Quests", desc: "Search Nan Ogol for abducted villagers." },
+          { id: "vv-4", title: "Chapter 4 - A Shift in Power", url: "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_4_Quests", desc: "Form an uneasy alliance in Nan Ogol." },
+          { id: "vv-5", title: "Chapter 5 - Deep Beneath Guruthos", url: "https://lotro-wiki.com/wiki/Category:And_the_Verses_of_Victory:_Chapter_5_Quests", desc: "Rescue mission in Bâr Guruthos." }
+        ]
+      }
+    ];
+
+    const DEEDS = [
+      { name: "A Light from the Shadow", req: ["v1-b1","v1-b2","v1-b3","v1-b4","v1-b5","v1-b6","v1-b7","v1-b8"] },
+      { name: "Bearer of Hope", req: ["v1-b9","v1-b10","v1-b11","v1-b12","v1-b13","v1-b14","v1-b15"] },
+      { name: "Avenger of Khazad-dûm", req: ["v2-b1","v2-b2","v2-b3","v2-b4","v2-b5","v2-b6"] },
+      { name: "Stalwart against the Shadow", req: ["v2-b7","v2-b8","v2-b9"] },
+      { name: "Friend to the Heir of Isildur", req: ["v3-b1","v3-b2","v3-b3","v3-b4","v3-b5","v3-b6","v3-b7","v3-b8","v3-b9","v3-b10","v3-b11","v3-b12","v3-b13","v3-b14"] },
+      { name: "Strength of Sauron Emote", req: ["v4-b1","v4-b2","v4-b3","v4-b4","v4-b5","v4-b6","v4-b7","v4-b8","v4-b9"] },
+      { name: "Black Book of Mordor", req: ["bbm-1","bbm-2","bbm-3","bbm-4","bbm-5","bbm-6","bbm-7","bbm-8","bbm-9","bbm-10","bbm-11","bbm-12","bbm-13","bbm-14"] }
+    ];
+
+    // 2. STATE & STORAGE
+    const STORAGE_KEY = "lotro_epic_tracker_v1";
+    let state = loadState();
+
+    function defaultState() {
+      return { active: "Main", characters: { Main: [] } };
+    }
+    function loadState() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (parsed && parsed.characters && Object.keys(parsed.characters).length) return parsed;
+      } catch (_) {}
+      return defaultState();
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // 3. RENDER
+    const charSelect = document.getElementById("charSelect");
+    const searchInput = document.getElementById("searchInput");
+    const volumesContainer = document.getElementById("volumesContainer");
+    const deedsList = document.getElementById("deedsList");
+
+    function render() {
+      const names = Object.keys(state.characters);
+      if (!state.characters[state.active]) state.active = names[0];
+
+      charSelect.innerHTML = names
+        .map(n => `<option value="${esc(n)}" ${n === state.active ? "selected" : ""}>${esc(n)}</option>`)
+        .join("");
+
+      const doneSet = new Set(state.characters[state.active] || []);
+      const query = searchInput.value.trim().toLowerCase();
+
+      // Deeds
+      let deedsDone = 0;
+      deedsList.innerHTML = DEEDS.map(d => {
+        const ok = d.req.every(id => doneSet.has(id));
+        if (ok) deedsDone++;
+        return `<div class="deed">
+          <span>${esc(d.name)}</span>
+          <span class="${ok ? "badge-done" : "badge-todo"}">${ok ? "Completed" : "In Progress"}</span>
+        </div>`;
+      }).join("");
+      document.getElementById("deedsSummary").textContent = `${deedsDone} / ${DEEDS.length}`;
+
+      // Overall progress
+      const allQuests = EPIC_DATA.flatMap(v => v.quests);
+      const totalDone = allQuests.filter(q => doneSet.has(q.id)).length;
+      const pct = allQuests.length ? Math.round((totalDone / allQuests.length) * 100) : 0;
+      document.getElementById("overallBar").style.width = `${pct}%`;
+      document.getElementById("overallText").textContent = `${totalDone} / ${allQuests.length} (${pct}%)`;
+
+      // Volumes
+      volumesContainer.innerHTML = EPIC_DATA.map(vol => {
+        const filtered = query
+          ? vol.quests.filter(q =>
+              q.title.toLowerCase().includes(query) ||
+              q.desc.toLowerCase().includes(query) ||
+              vol.title.toLowerCase().includes(query)
+            )
+          : vol.quests;
+        if (query && filtered.length === 0) return "";
+
+        const volDone = vol.quests.filter(q => doneSet.has(q.id)).length;
+        const rows = filtered.map(q => {
+          const checked = doneSet.has(q.id) ? "checked" : "";
+          return `
+            <label class="quest">
+              <input type="checkbox" data-qid="${q.id}" ${checked} />
+              <div>
+                <div class="quest-title"><a href="${q.url}" target="_blank" rel="noopener">${esc(q.title)}</a></div>
+                <div class="quest-desc">${esc(q.desc)}</div>
+                ${q.note ? `<span class="note">${esc(q.note)}</span>` : ""}
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        return `
+          <section class="card">
+            <details ${query ? "open" : ""}>
+              <summary>
+                <span>${esc(vol.title)} <span class="meta">(${esc(vol.levels)})</span></span>
+                <span class="meta">${volDone} / ${vol.quests.length}</span>
+              </summary>
+              <div class="quest-list">${rows}</div>
+            </details>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // 4. EVENTS
+    volumesContainer.addEventListener("change", e => {
+      const cb = e.target.closest('input[type="checkbox"][data-qid]');
+      if (!cb) return;
+      const qid = cb.dataset.qid;
+      const list = state.characters[state.active];
+      const idx = list.indexOf(qid);
+      if (cb.checked && idx === -1) list.push(qid);
+      if (!cb.checked && idx !== -1) list.splice(idx, 1);
+      saveState();
+      render();
+    });
+
+    charSelect.addEventListener("change", () => {
+      state.active = charSelect.value;
+      saveState();
+      render();
+    });
+
+    document.getElementById("addCharBtn").addEventListener("click", () => {
+      const name = prompt("Character name:");
+      if (!name) return;
+      const clean = name.trim();
+      if (!clean || state.characters[clean]) return;
+      state.characters[clean] = [];
+      state.active = clean;
+      saveState();
+      render();
+    });
+
+    document.getElementById("delCharBtn").addEventListener("click", () => {
+      const names = Object.keys(state.characters);
+      if (names.length <= 1) return alert("Keep at least one character.");
+      if (!confirm(`Delete "${state.active}"?`)) return;
+      delete state.characters[state.active];
+      state.active = Object.keys(state.characters)[0];
+      saveState();
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lotro-epic-progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const importFile = document.getElementById("importFile");
+    document.getElementById("importBtn").addEventListener("click", () => importFile.click());
+    importFile.addEventListener("change", async () => {
+      const file = importFile.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!data.characters) throw new Error("Invalid format");
+        state = data;
+        saveState();
+        render();
+      } catch (err) {
+        alert("Could not import JSON: " + err.message);
+      }
+      importFile.value = "";
+    });
+
+    render();
+  </script>
+</body>
+</html>
