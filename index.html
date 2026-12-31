@@ -186,6 +186,8 @@
     let EPIC_DATA = [];
     let DEEDS = [];
     let state = loadState();
+    let openVolumes = new Set();
+    let hasInitializedOpenVolumes = false;
 
     function defaultState() {
       return { active: "Main", characters: { Main: [] } };
@@ -232,6 +234,13 @@
     function render() {
       const names = Object.keys(state.characters);
       if (!state.characters[state.active]) state.active = names[0];
+
+      // Capture currently open volumes before rebuilding DOM
+      const prevOpenVolumes = new Set(
+        Array.from(volumesContainer.querySelectorAll("details[data-vol-id]"))
+          .filter(el => el.open)
+          .map(el => el.dataset.volId)
+      );
 
       charSelect.innerHTML = names
         .map(n => `<option value="${esc(n)}" ${n === state.active ? "selected" : ""}>${esc(n)}</option>`)
@@ -291,9 +300,15 @@
           `;
         }).join("");
 
+        const isOpen =
+          Boolean(query) ||
+          (!hasInitializedOpenVolumes && vol.id === "vol-1") ||
+          prevOpenVolumes.has(vol.id) ||
+          openVolumes.has(vol.id);
+
         return `
           <section class="card">
-            <details ${query ? "open" : ""}>
+            <details data-vol-id="${esc(vol.id)}" ${isOpen ? "open" : ""}>
               <summary>
                 <span>${esc(vol.title)} <span class="meta">(${esc(vol.levels)})</span></span>
                 <span class="meta">${volDone} / ${branchQuests.length}</span>
@@ -303,6 +318,13 @@
           </section>
         `;
       }).join("");
+
+      hasInitializedOpenVolumes = true;
+      openVolumes = new Set(
+        Array.from(volumesContainer.querySelectorAll("details[data-vol-id]"))
+          .filter(el => el.open)
+          .map(el => el.dataset.volId)
+      );
     }
 
     function esc(s) {
@@ -310,6 +332,15 @@
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
     }
+
+    // Track manual open/close toggles (toggle event doesn't bubble, so use capture phase)
+    volumesContainer.addEventListener("toggle", e => {
+      const details = e.target.closest("details[data-vol-id]");
+      if (!details) return;
+      const vid = details.dataset.volId;
+      if (details.open) openVolumes.add(vid);
+      else openVolumes.delete(vid);
+    }, true);
 
     volumesContainer.addEventListener("change", e => {
       const cb = e.target.closest('input[type="checkbox"][data-qid]');
